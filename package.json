@@ -1,0 +1,17 @@
+{
+  "name": "reef-blitz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reef Blitz: Deep Sea Hunt — a budget-fishing arcade game in the browser (harpoon net physics, 10 levels, 2 sharks)",
+  "scripts": {
+    "start": "python tools/start.py",
+    "build": "python tools/build_web.py",
+    "audio": "python tools/gen_audio.py",
+    "images": "python tools/prep_images.py",
+    "sim": "node tools/sim_economy.mjs",
+    "verify": "node tools/verify.cjs",
+    "shot": "node tools/capture.cjs",
+    "gif": "node tools/capture_gif.cjs"
+  }
+}

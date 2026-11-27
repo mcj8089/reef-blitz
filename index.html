@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Reef Blitz: Deep Sea Hunt — Free Arcade Fishing Shooter</title>
+  <meta name="description" content="Reef Blitz: Deep Sea Hunt is a free browser arcade fishing game. Tap the water to swing a harpoon cannon, drop power 1-7 nets over ten living reefs, bank coins from every shoal and sink two abyss bosses. No download, no account." />
+  <meta name="keywords" content="reef blitz, deep sea hunt, arcade fishing game, harpoon cannon game, underwater shooting game, free browser fishing game, boss fish game, net drop game, 深海狩猎, 捕鱼游戏, 网页捕鱼, 鱼叉炮, 深海 BOSS" />
+  <meta name="theme-color" content="#04121f" />
+  <meta name="author" content="Pipy Games" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pipygames.com/games/reef-blitz/" />
+
+  <meta property="og:type" content="game" />
+  <meta property="og:site_name" content="Pipy Games" />
+  <meta property="og:url" content="https://pipygames.com/games/reef-blitz/" />
+  <meta property="og:title" content="Reef Blitz: Deep Sea Hunt — Ten Reefs. One Cannon." />
+  <meta property="og:description" content="Swing a harpoon cannon across ten reefs, widen your nets from power 1 to 7, haul in golden coin-fish and sink the Thorn Leviathan. Free in your browser." />
+  <meta property="og:image" content="https://pipygames.com/games/reef-blitz/assets/images/thumbnail.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reef Blitz: Deep Sea Hunt — Free Browser Arcade Fishing" />
+  <meta name="twitter:description" content="Ten reefs. One cannon. A shoal worth a fortune. Play free in your browser." />
+  <meta name="twitter:image" content="https://pipygames.com/games/reef-blitz/assets/images/thumbnail.png" />
+
+  <link rel="icon" href="assets/images/sprites/emblem.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/sprites/emblem.png" />
+  <link rel="preload" as="image" href="assets/images/keyart.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Reef Blitz: Deep Sea Hunt",
+    "url": "https://pipygames.com/games/reef-blitz/",
+    "description": "A free arcade deep-sea fishing shooter for the browser. Tap to swing a harpoon cannon, seven power levels of net, ten reef stages with coin-value shoals and two abyss bosses.",
+    "genre": ["Arcade", "Shooter", "Casual"],
+    "gameGenre": "Arcade fishing shooter",
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web browser",
+    "inLanguage": "en, zh",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-screen="menu">
+  <div id="app">
+    <div class="global-grain" aria-hidden="true"></div>
+
+    <!-- ==================== LOADING GATE ==================== -->
+    <div id="loading" class="loading step-site" role="status" aria-live="polite" aria-label="Reef Blitz is loading">
+      <div class="loading-abyss" aria-hidden="true"></div>
+      <div class="loading-rays" aria-hidden="true"></div>
+      <div class="loading-bubbles" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="loading-card">
+        <!-- phase 1 · site wordmark (JS writes textContent into #loading-site) -->
+        <div class="loading-phase loading-phase-site">
+          <span class="site-emblem" aria-hidden="true"><img src="assets/images/sprites/emblem.png" alt="" /></span>
+          <div class="loading-site" id="loading-site">pipygames.com</div>
+        </div>
+
+        <!-- phase 2 · health advisory -->
+        <p class="loading-phase loading-health" id="loading-health" data-i18n="splash_health">Play in moderation. Long sessions tire the eyes — take a break every 30 minutes.</p>
+
+        <!-- phase 3 · asset flood -->
+        <div class="loading-phase loading-load">
+          <p class="kicker" id="loading-sub" data-i18n="loading_sub">REEF BLITZ · DEEP SEA HUNT</p>
+          <h1 id="loading-title" data-i18n="loading_title">Flooding the ballast…</h1>
+          <div id="loading-bar" class="loading-bar">
+            <i id="loading-fill"></i>
+            <span class="loading-sweep" aria-hidden="true"></span>
+          </div>
+          <div class="loading-meta">
+            <span class="loading-assets" data-i18n="loading_assets">Loading reef assets</span>
+            <span id="loading-pct">0%</span>
+          </div>
+          <p class="loading-tip" id="loading-tip" data-i18n="loading_tip">Tip: a bigger net catches a bigger haul — but every shot costs coins.</p>
+        </div>
+      </div>
+    </div>
+
+    <main id="screens">
+      <!-- ==================== MENU ==================== -->
+      <section id="screen-menu" class="screen menu-screen" aria-label="Reef Blitz main menu">
+        <div class="menu-bg" aria-hidden="true">
+          <img class="menu-keyart" src="assets/images/keyart.jpg" alt="" />
+          <div class="menu-shade"></div>
+          <div class="menu-caustic"></div>
+          <div class="menu-kelp menu-kelp-a"></div>
+          <div class="menu-kelp menu-kelp-b"></div>
+          <div class="menu-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <header class="menu-top">
+          <div class="brand-lockup">
+            <img src="assets/images/sprites/emblem.png" alt="Reef Blitz emblem" />
+            <div>
+              <span class="brand-name">REEF BLITZ</span>
+              <span class="brand-sub" data-i18n="menu_sub">DEEP SEA HUNT</span>
+            </div>
+          </div>
+          <div class="menu-stats">
+            <div class="stat">
+              <span data-i18n="menu_rank">Rank</span>
+              <strong id="stat-rank">Deckhand</strong>
+            </div>
+            <div class="stat">
+              <span data-i18n="menu_catch">Total catch</span>
+              <strong id="stat-catch">0</strong>
+            </div>
+            <div class="stat">
+              <span data-i18n="menu_coin">Coins</span>
+              <strong id="stat-coin">0</strong>
+            </div>
+            <div class="stat">
+              <span data-i18n="menu_deepest">Deepest reef</span>
+              <strong id="stat-deepest">—</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="menu-body">
+          <div class="menu-copy">
+            <p class="kicker" data-i18n="menu_kicker">PIPY GAMES PRESENTS</p>
+            <h1 class="hero-title"><span class="title-line">REEF</span><span class="title-line title-accent">Blitz</span></h1>
+            <p class="menu-sub" data-i18n="menu_sub">DEEP SEA HUNT</p>
+            <p class="tagline" data-i18n="menu_tagline">Ten reefs. One cannon. A shoal worth a fortune.</p>
+
+            <div class="menu-actions">
+              <button type="button" id="btn-play" class="btn btn-gold btn-wide">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 12c3.4-4.6 7.2-6.4 11.4-6.4 2.9 0 5.2.9 4.6 3.2-.3 1.2-1.4 1.9-2.7 2.2 1.3.3 2.4 1 2.7 2.2.6 2.3-1.7 3.2-4.6 3.2-4.2 0-8-1.8-11.4-6.4zm12.9-3.6 2.6-2.6M16.9 15.2l2.6 2.6"/></svg>
+                </span>
+                <span class="btn-copy">
+                  <strong data-i18n="menu_play">Dive Now</strong>
+                  <small data-i18n="menu_play_sub">Continue at your deepest reef</small>
+                </span>
+              </button>
+              <button type="button" id="btn-levels" class="btn btn-ghost btn-wide">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7l6-2 6 2 6-2v12l-6 2-6-2-6 2z"/><path d="M9 5v12M15 7v12"/></svg>
+                </span>
+                <span class="btn-copy">
+                  <strong data-i18n="menu_levels">Reef Chart</strong>
+                  <small data-i18n="menu_levels_sub">10 reefs, 2 abyss bosses</small>
+                </span>
+              </button>
+              <button type="button" id="btn-bestiary" class="btn btn-ghost btn-wide">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6c4-3 8-3 12 0M4 12c4-3 8-3 12 0M4 18c4-3 8-3 12 0"/><circle cx="19.5" cy="6" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="19.5" cy="18" r="1.6"/></svg>
+                </span>
+                <span class="btn-copy">
+                  <strong data-i18n="menu_bestiary">Bestiary</strong>
+                  <small data-i18n="menu_bestiary_sub">Every creature you have landed</small>
+                </span>
+              </button>
+              <button type="button" id="btn-howto" class="btn btn-quiet">
+                <span aria-hidden="true" class="mini-icon">?</span>
+                <span data-i18n="menu_howto">How to Play</span>
+              </button>
+            </div>
+
+            <div class="menu-links">
+              <button type="button" id="btn-settings" class="text-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.36.4.66.74.86.3.18.64.27.98.27H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.87z"/>
+                </svg>
+                <span data-i18n="menu_settings">Settings</span>
+              </button>
+              <button type="button" id="btn-share" class="text-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                  <path d="M8.6 10.7l6.8-4.1M8.6 13.3l6.8 4.1"/>
+                </svg>
+                <span data-i18n="menu_share">Share</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-portrait">
+            <div class="porthole">
+              <div class="porthole-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <img src="assets/images/sprites/emblem.png" alt="Reef Blitz diving crest" />
+              <div class="porthole-glass" aria-hidden="true"></div>
+            </div>
+            <p class="portrait-caption"><span>REEF BLITZ</span><span>EST. 2026</span></p>
+            <div class="rope-divider" aria-hidden="true"></div>
+            <p class="portrait-note" data-i18n="results_tip_1">Cheap nets miss big fish. Match power to the target.</p>
+          </div>
+        </div>
+
+        <footer class="menu-foot">
+          <p class="menu-foot-line" id="menu-foot" data-i18n="menu_foot">Every creature, cannon and wave in Reef Blitz is hand-painted original art.</p>
+          <p class="menu-keys" aria-hidden="true">TAP · 1–7 POWER · B BOMB</p>
+        </footer>
+      </section>
+
+      <!-- ==================== REEF CHART ==================== -->
+      <section id="screen-levels" class="screen levels-screen hidden" aria-label="Reef chart">
+        <div class="chart-bg" aria-hidden="true"></div>
+        <header class="page-head">
+          <button type="button" id="levels-back" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            <span data-i18n="levels_back">Chart</span>
+          </button>
+          <div class="page-head-copy">
+            <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+            <h1 data-i18n="levels_title">Reef Chart</h1>
+            <p class="page-sub" data-i18n="levels_sub">Clear the quota to unlock the next reef. Boss reefs need the harpoon, not luck.</p>
+          </div>
+          <div class="page-progress" id="levels-progress" data-i18n="levels_progress">0 / 10 reefs cleared</div>
+        </header>
+
+        <div class="levels-body">
+          <div id="level-grid" class="level-grid" role="list" aria-label="Reefs"></div>
+        </div>
+      </section>
+
+      <!-- ==================== GAME ==================== -->
+      <section id="screen-game" class="screen game-screen hidden" aria-label="Reef hunt">
+        <canvas id="game-canvas" aria-label="Underwater reef: harpoon cannon, shoals of fish and dropping nets"></canvas>
+
+        <header class="game-hud">
+          <div class="hud-left">
+            <strong id="hud-level" class="hud-level" data-i18n="level_1">Sunlit Shallows</strong>
+            <div id="hud-quota" class="hud-chip quota-chip">
+              <span class="chip-label" data-i18n="hud_quota">Quota</span>
+              <span class="chip-value">0 / 0</span>
+              <span class="quota-track" aria-hidden="true"><i id="hud-fill"></i></span>
+            </div>
+            <div id="hud-ammo" class="hud-chip ammo-chip">
+              <span class="chip-label" data-i18n="hud_shots">Harpoons</span>
+              <span class="chip-value" id="hud-shots">0 / 0</span>
+            </div>
+          </div>
+          <div class="hud-right">
+            <div class="hud-chip coin-chip">
+              <span class="chip-label" data-i18n="hud_coin">Coins</span>
+              <span class="chip-value" id="hud-coin">0</span>
+            </div>
+            <div class="hud-chip time-chip">
+              <span class="chip-label" data-i18n="hud_timer">Time</span>
+              <span class="chip-value" id="hud-timer">0:00</span>
+            </div>
+            <div class="hud-chip combo-chip">
+              <span class="chip-label" data-i18n="hud_combo">Combo</span>
+              <span class="chip-value" id="hud-combo">0</span>
+            </div>
+            <button type="button" id="btn-pause" class="hud-btn pause-btn" aria-label="Pause" data-i18n-title="game_pause">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <span data-i18n="game_pause">Pause</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="boss-panel" class="boss-panel hidden" aria-live="polite">
+          <span class="boss-crest" aria-hidden="true"></span>
+          <span id="boss-name" class="boss-name" data-i18n="boss_reef">Reef Lancer</span>
+          <span class="boss-track" aria-hidden="true"><i id="boss-fill"></i></span>
+        </div>
+
+        <div class="hud-console">
+          <p class="console-label"><span data-i18n="hud_power">Cannon power</span> <em id="power-cost" class="power-cost">-1</em></p>
+          <div class="power-wheel">
+            <button type="button" id="btn-power-minus" class="wheel-btn" aria-label="Lower cannon power" data-i18n-title="hud_power">−</button>
+            <strong id="power-value">1</strong>
+            <button type="button" id="btn-power-plus" class="wheel-btn" aria-label="Raise cannon power" data-i18n-title="hud_power">+</button>
+          </div>
+          <button type="button" id="btn-bomb" class="bomb-btn" aria-label="Depth charge" data-i18n-title="game_bomb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="14" r="6.2"/><path d="M11 7.8V5.4M11 5.4l2.6-2.2M15.4 4.2a2 2 0 1 1 2.6 2.6"/>
+            </svg>
+            <span class="bomb-label" data-i18n="game_bomb">Depth charge</span>
+            <span id="bomb-count" class="bomb-count">0</span>
+          </button>
+        </div>
+
+        <p id="game-hint" class="game-hint" data-i18n="game_hint_fire">Tap or click anywhere to aim the harpoon</p>
+        <div id="judge" class="judge" aria-hidden="true"><span id="judge-text"></span></div>
+      </section>
+
+      <!-- ==================== BESTIARY ==================== -->
+      <section id="screen-bestiary" class="screen bestiary-screen hidden" aria-label="Bestiary">
+        <header class="page-head">
+          <button type="button" id="bestiary-back" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            <span data-i18n="bestiary_back">Back</span>
+          </button>
+          <div class="page-head-copy">
+            <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+            <h1 data-i18n="bestiary_title">Bestiary</h1>
+            <p class="page-sub" data-i18n="bestiary_sub">Everything the reef has let you land.</p>
+          </div>
+          <div class="page-progress" id="bestiary-summary" data-i18n="bestiary_total">0 landed</div>
+        </header>
+
+        <div class="bestiary-body">
+          <div id="bestiary-grid" class="bestiary-grid" role="list" aria-label="Creatures"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== LEVEL INTRO ==================== -->
+    <div id="level-intro" class="overlay level-intro hidden" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+        <h2 id="intro-title" data-i18n="level_1">Sunlit Shallows</h2>
+        <div class="rope-divider" aria-hidden="true"></div>
+        <p id="intro-body" class="intro-body" data-i18n="level_1_intro">Silver sardines everywhere. Learn the aim, keep the net cheap.</p>
+        <button type="button" id="intro-go" class="btn btn-gold btn-block" data-i18n="menu_play">Dive Now</button>
+      </div>
+    </div>
+
+    <!-- ==================== PAUSE ==================== -->
+    <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="panel panel-pause">
+        <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+        <h2 id="pause-title" data-i18n="game_paused">Paused</h2>
+        <p class="panel-sub" data-i18n="results_tip_2">Shoals count double: catch the tail fish and the net takes the rest.</p>
+        <div class="rope-divider" aria-hidden="true"></div>
+        <div class="panel-actions">
+          <button type="button" id="pause-resume" class="btn btn-gold btn-block" data-i18n="game_resume">Resume</button>
+          <button type="button" id="pause-restart" class="btn btn-ghost btn-block" data-i18n="game_restart">Restart reef</button>
+          <button type="button" id="pause-quit" class="btn btn-quiet btn-block" data-i18n="game_quit">Leave reef</button>
+        </div>
+        <p class="panel-hint" data-i18n="game_hint_power">Use the + / - buttons (or scroll) to change cannon power</p>
+      </div>
+    </div>
+
+    <!-- ==================== RESULTS ==================== -->
+    <div id="overlay-results" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="results-title-dynamic">
+      <div class="panel panel-results">
+        <div class="results-head">
+          <div class="results-head-copy">
+            <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+            <h2 id="results-title-dynamic" data-i18n="results_win_title">Reef Cleared</h2>
+          </div>
+          <div class="results-flag">
+            <span id="results-newbest" class="best-badge hidden" data-i18n="results_newbest">New personal best</span>
+          </div>
+        </div>
+
+        <div id="results-stars" class="results-stars" aria-label="Stars earned">
+          <i class="star" style="--i:0"></i>
+          <i class="star" style="--i:1"></i>
+          <i class="star" style="--i:2"></i>
+        </div>
+
+        <p id="results-note" class="results-note hidden"></p>
+
+        <div class="rope-divider" aria-hidden="true"></div>
+
+        <div id="results-grid" class="results-grid">
+          <div class="result-row" id="res-haul">
+            <span class="result-label" data-i18n="results_quota">Haul value</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-catch">
+            <span class="result-label" data-i18n="results_catch">Fish landed</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-shots">
+            <span class="result-label" data-i18n="results_shots">Harpoons used</span>
+            <strong class="result-value">0 / 0</strong>
+          </div>
+          <div class="result-row" id="res-earned">
+            <span class="result-label" data-i18n="results_earned">Coins earned</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-spent">
+            <span class="result-label" data-i18n="results_spent">Coins spent</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-ratio">
+            <span class="result-label" data-i18n="results_ratio">Return</span>
+            <strong class="result-value">0%</strong>
+          </div>
+          <div class="result-row" id="res-best">
+            <span class="result-label" data-i18n="results_best">Best haul on this reef</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-reward">
+            <span class="result-label" data-i18n="results_reward">Chest bonus</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-grade">
+            <span class="result-label" data-i18n="results_grade">Grade</span>
+            <strong class="result-value">—</strong>
+          </div>
+        </div>
+
+        <p class="stars-hint" data-i18n="results_tip_3">Save depth charges for boss fights — the blast catches whatever it touches.</p>
+
+        <div class="panel-actions results-actions">
+          <button type="button" id="results-double" class="btn btn-bonus btn-block" data-i18n="results_double">Double the bonus</button>
+          <div class="btn-pair">
+            <button type="button" id="results-retry" class="btn btn-ghost" data-i18n="results_retry">Dive again</button>
+            <button type="button" id="results-next" class="btn btn-gold" data-i18n="results_next">Next reef</button>
+          </div>
+          <div class="btn-pair">
+            <button type="button" id="results-share" class="btn btn-ghost" data-i18n="results_share">Flex the haul</button>
+            <button type="button" id="results-levels" class="btn btn-quiet" data-i18n="results_levels">Reef chart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <div id="overlay-settings" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="panel panel-settings">
+        <header class="panel-head">
+          <div>
+            <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+            <h2 id="settings-title" data-i18n="settings_title">Settings</h2>
+          </div>
+          <button type="button" id="settings-close" class="close-btn" aria-label="Close settings">×</button>
+        </header>
+
+        <section class="settings-section">
+          <h3 data-i18n="set_volume">Audio</h3>
+          <label class="range-row" for="set-master">
+            <span data-i18n="set_master">Master</span>
+            <input id="set-master" type="range" min="0" max="100" step="1" value="85" />
+            <output id="set-master-val" for="set-master">85%</output>
+          </label>
+          <label class="range-row" for="set-sfx">
+            <span data-i18n="set_sfx">Sound effects</span>
+            <input id="set-sfx" type="range" min="0" max="100" step="1" value="80" />
+            <output id="set-sfx-val" for="set-sfx">80%</output>
+          </label>
+          <label class="range-row" for="set-music">
+            <span data-i18n="set_music">Music</span>
+            <input id="set-music" type="range" min="0" max="100" step="1" value="62" />
+            <output id="set-music-val" for="set-music">62%</output>
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <h3 data-i18n="set_display">Display</h3>
+          <label class="select-row" for="set-quality">
+            <span data-i18n="set_quality">Render quality</span>
+            <select id="set-quality">
+              <option value="auto" data-i18n="set_quality_auto">Auto</option>
+              <option value="high" data-i18n="set_quality_high">High</option>
+              <option value="balanced" data-i18n="set_quality_balanced">Balanced</option>
+              <option value="fast" data-i18n="set_quality_fast">Fast</option>
+            </select>
+          </label>
+          <div class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="set_motion">Screen shake &amp; effects</strong>
+              <small data-i18n="set_motion_desc">Turn off for a calmer picture on small screens.</small>
+            </span>
+            <button type="button" id="set-motion" class="toggle-btn" data-on="true">On</button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="set_autofire">Hold to auto-fire</strong>
+              <small data-i18n="set_autofire_desc">Hold anywhere on the reef to keep firing at the crosshair.</small>
+            </span>
+            <button type="button" id="set-autofire" class="toggle-btn" data-on="false">Off</button>
+          </div>
+        </section>
+
+        <section class="settings-section settings-data">
+          <h3 data-i18n="set_data">Dive log</h3>
+          <button type="button" id="settings-reset" class="btn btn-danger btn-block" data-i18n="set_reset">Clear progress</button>
+        </section>
+
+        <button type="button" id="settings-done" class="btn btn-gold btn-block" data-i18n="set_done">Done</button>
+      </div>
+    </div>
+
+    <!-- ==================== HOW TO PLAY ==================== -->
+    <div id="overlay-howto" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <div class="panel panel-howto">
+        <header class="panel-head">
+          <div>
+            <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+            <h2 id="howto-title" data-i18n="howto_title">How to Play</h2>
+          </div>
+          <button type="button" id="howto-close-x" class="close-btn" aria-label="Close">×</button>
+        </header>
+        <p class="panel-sub" data-i18n="menu_tagline">Ten reefs. One cannon. A shoal worth a fortune.</p>
+
+        <div class="howto-grid">
+          <article>
+            <span class="howto-num">01</span>
+            <h3 data-i18n="howto_1_title">Aim &amp; fire</h3>
+            <p data-i18n="howto_1_body">Tap, click or drag anywhere in the water: the cannon swings there and launches a harpoon. It costs power x reef stake in coins, and one harpoon out of the reef's ammo.</p>
+          </article>
+          <article>
+            <span class="howto-num">02</span>
+            <h3 data-i18n="howto_2_title">Power up, nets widen</h3>
+            <p data-i18n="howto_2_body">Power runs 1 to 7. A bigger net covers more water, holds more fish and adds capture chance — but a net that comes back empty costs the full price and breaks your combo.</p>
+          </article>
+          <article class="howto-core">
+            <span class="howto-num">03</span>
+            <h3 data-i18n="howto_3_title">Three budgets bite at once</h3>
+            <p data-i18n="howto_3_body">Fill the haul quota before the harpoons run out, and keep the purse alive to buy them. No reef carries your leftover coins over: every dive starts from zero, so every shot has to earn its price.</p>
+          </article>
+          <article>
+            <span class="howto-num">04</span>
+            <h3 data-i18n="howto_4_title">Pick your target</h3>
+            <p data-i18n="howto_4_body">A lone sardine is a losing shot; a dense shoal or a turtle is not. Fish are worth 1 to 400 coins and the rare ones are harder to land — read the shoal, then choose power.</p>
+          </article>
+          <article>
+            <span class="howto-num">05</span>
+            <h3 data-i18n="howto_5_title">Bosses &amp; depth charges</h3>
+            <p data-i18n="howto_5_body">A boss is a trade: a few expensive harpoons for a third of the quota. Bank combo catches to load depth charges (B key) — the blast nets whatever it touches.</p>
+          </article>
+        </div>
+
+        <button type="button" id="howto-close" class="btn btn-gold btn-block" data-i18n="howto_close">Dive in</button>
+      </div>
+    </div>
+
+    <!-- ==================== SHARE ==================== -->
+    <div id="overlay-share" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <div class="panel panel-share">
+        <header class="panel-head">
+          <div>
+            <p class="kicker" data-i18n="menu_sub">DEEP SEA HUNT</p>
+            <h2 id="share-title" data-i18n="share_title">Share the haul</h2>
+            <p id="share-sub" class="panel-sub" data-i18n="share_sub">Drop your nickname — the link opens with your challenge on screen.</p>
+          </div>
+          <button type="button" id="share-close-x" class="close-btn" aria-label="Close share">×</button>
+        </header>
+
+        <div class="share-body">
+          <div class="share-card-wrap">
+            <canvas id="share-card-canvas" width="1200" height="630" aria-label="Haul poster preview"></canvas>
+            <p class="share-card-note" data-i18n="share_cta">Play free on pipygames.com</p>
+          </div>
+
+          <div class="share-side">
+            <label class="field" for="share-name">
+              <span data-i18n="menu_rank">Rank</span>
+              <input id="share-name" type="text" maxlength="24" autocomplete="off" spellcheck="false" data-i18n-ph="share_name_ph" placeholder="Your nickname (optional)" />
+            </label>
+
+            <div id="share-platforms" class="share-platforms"></div>
+
+            <input id="share-copy-field" class="copy-field hidden" readonly aria-label="Share link" />
+            <div class="share-actions">
+              <button type="button" id="share-native" class="btn btn-ghost hidden" data-i18n="share_native">Share…</button>
+              <button type="button" id="share-copy" class="btn btn-ghost" data-i18n="share_copy">Copy link</button>
+              <button type="button" id="share-download" class="btn btn-gold" data-i18n="share_download">Save poster</button>
+            </div>
+            <p class="share-footer" data-i18n="share_caption_plain">Land the Thorn Leviathan in Reef Blitz: Deep Sea Hunt — free, no download</p>
+          </div>
+        </div>
+
+        <button type="button" id="share-close" class="btn btn-quiet btn-block share-close-btn" data-i18n="bestiary_back">Back</button>
+      </div>
+    </div>
+
+    <!-- ==================== DOMAIN LOCK ==================== -->
+    <div id="overlay-domain" class="overlay overlay-domain hidden" role="dialog" aria-modal="true" aria-labelledby="domain-title">
+      <div class="panel panel-domain">
+        <div class="domain-emblem"><img src="assets/images/sprites/emblem.png" alt="" /></div>
+        <p class="kicker">PIPY GAMES</p>
+        <h2 id="domain-title" data-i18n="domain_title">This copy is off the manifest</h2>
+        <p id="domain-body" class="domain-body" data-i18n="domain_body">Reef Blitz is licensed to run on localhost and pipygames.com. Redirecting you to the official reef in 3…</p>
+        <p id="domain-host" class="domain-host"></p>
+        <button type="button" id="domain-go" class="btn btn-gold" data-i18n="domain_now">Take me there</button>
+      </div>
+    </div>
+
+    <!-- ==================== AD PLACEHOLDER ==================== -->
+    <div id="overlay-ad" class="overlay overlay-ad hidden" role="dialog" aria-modal="true" aria-label="Advertisement">
+      <div class="ad-card">
+        <span class="ad-tag">AD</span>
+        <span class="ad-rings" aria-hidden="true"></span>
+        <p id="ad-text" data-i18n="ad_playing">Advertisement</p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="fatal" class="fatal hidden" role="alert">
+      <div class="fatal-box">
+        <img src="assets/images/sprites/emblem.png" alt="" />
+        <h2 data-i18n="fatal_title">The reef went dark</h2>
+        <p id="fatal-msg" data-i18n="fatal_msg">Something jammed the harpoon. Reload to dive again.</p>
+        <button type="button" id="fatal-reload" class="btn btn-gold" onclick="location.reload()" data-i18n="fatal_reload">Reload</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
